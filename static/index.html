@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ShipFlow AI — Intelligent shipping email automation dashboard for chartering managers. Track vessels, cargo opportunities, and email communications.">
+  <meta name="keywords" content="shipping, chartering, vessel tracking, cargo matching, email automation, maritime, AI">
+  <meta name="author" content="ShipFlow AI">
+  <meta name="theme-color" content="#0a0e1a">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="ShipFlow AI — Shipping Email Automation Dashboard">
+  <meta property="og:description" content="AI-powered shipping email automation for chartering managers.">
+  <meta property="og:type" content="website">
+  <title>ShipFlow AI — Shipping Email Automation Dashboard</title>
+  {% load static %}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+  <!-- Mobile Overlay -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- Sidebar Navigation -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <div class="logo-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="url(#logoGrad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <defs><linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0ea5e9"/><stop offset="100%" stop-color="#06b6d4"/></linearGradient></defs>
+            <path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-4-4H6L2 8z"/>
+            <path d="M12 4v8"/>
+            <path d="M2 12h20"/>
+            <path d="M7 17h.01"/><path d="M17 17h.01"/>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <span class="logo-name">ShipFlow AI</span>
+          <span class="logo-sub">Chartering Suite</span>
+        </div>
+      </div>
+      <button class="sidebar-close" id="sidebarClose" aria-label="Close sidebar">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="#dashboard" class="nav-item active" data-page="dashboard">
+        <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        <span>Dashboard</span>
+      </a>
+      <a href="#vessels" class="nav-item" data-page="vessels">
+        <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1 .6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M19.38 20A11.6 11.6 0 0 0 21 14l-9-4-9 4c0 2.9.94 5.34 2.81 7.76"/><path d="M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6"/><path d="M12 1v4"/></svg>
+        <span>Vessels</span>
+      </a>
+      <a href="#cargo" class="nav-item" data-page="cargo">
+        <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+        <span>Cargo</span>
+      </a>
+      <a href="#matches" class="nav-item" data-page="matches">
+        <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m16 10-5.12 5.12-2.88-2.88"/></svg>
+        <span>Matches</span>
+      </a>
+      <a href="#emails" class="nav-item" data-page="emails">
+        <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        <span>Emails</span>
+      </a>
+      <a href="#settings" class="nav-item" data-page="settings">
+        <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span>Settings</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-version">v1.0 — Live</div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content" id="mainContent">
+    <!-- Header Bar -->
+    <header class="header-bar">
+      <div class="header-left">
+        <button class="hamburger" id="hamburgerBtn" aria-label="Open menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <h1 class="page-title" id="pageTitle">Dashboard</h1>
+      </div>
+      <div class="header-right">
+        <div class="live-indicator">
+          <span class="live-dot"></span>
+          <span class="live-text">Live</span>
+        </div>
+        <div class="header-clock" id="headerClock"></div>
+      </div>
+    </header>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- ===================== PAGE: DASHBOARD ===================== -->
+    <section class="page-section active" id="page-dashboard">
+      <div class="stat-cards-grid">
+        <div class="stat-card stat-blue" data-stat="total_emails">
+          <div class="stat-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          </div>
+          <div class="stat-info">
+            <span class="stat-number" id="stat-total_emails">0</span>
+            <span class="stat-label">Total Emails</span>
+          </div>
+        </div>
+        <div class="stat-card stat-cyan" data-stat="vessel_count">
+          <div class="stat-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1 .6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M19.38 20A11.6 11.6 0 0 0 21 14l-9-4-9 4c0 2.9.94 5.34 2.81 7.76"/><path d="M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6"/></svg>
+          </div>
+          <div class="stat-info">
+            <span class="stat-number" id="stat-vessel_count">0</span>
+            <span class="stat-label">Vessels</span>
+          </div>
+        </div>
+        <div class="stat-card stat-indigo" data-stat="tonnage_count">
+          <div class="stat-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="3"/><line x1="12" y1="8" x2="12" y2="22"/><path d="M5 12H19"/><path d="M5 12A7 7 0 0 0 19 12"/></svg>
+          </div>
+          <div class="stat-info">
+            <span class="stat-number" id="stat-tonnage_count">0</span>
+            <span class="stat-label">Tonnage</span>
+          </div>
+        </div>
+        <div class="stat-card stat-emerald" data-stat="cargo_vc_count">
+          <div class="stat-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+          </div>
+          <div class="stat-info">
+            <span class="stat-number" id="stat-cargo_vc_count">0</span>
+            <span class="stat-label">Cargo VC</span>
+          </div>
+        </div>
+        <div class="stat-card stat-amber" data-stat="cargo_tc_count">
+          <div class="stat-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div class="stat-info">
+            <span class="stat-number" id="stat-cargo_tc_count">0</span>
+            <span class="stat-label">Cargo TC</span>
+          </div>
+        </div>
+        <div class="stat-card stat-purple" data-stat="match_count">
+          <div class="stat-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m16 10-5.12 5.12-2.88-2.88"/></svg>
+          </div>
+          <div class="stat-info">
+            <span class="stat-number" id="stat-match_count">0</span>
+            <span class="stat-label">Matches Found</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chart Area -->
+      <div class="chart-section glass-card">
+        <div class="chart-header">
+          <h2 class="section-title">Email Activity — Last 7 Days</h2>
+          <div class="chart-legend" id="chartLegend"></div>
+        </div>
+        <div class="chart-wrapper">
+          <canvas id="emailChart" width="800" height="300"></canvas>
+        </div>
+      </div>
+
+      <!-- Bottom Row -->
+      <div class="dashboard-bottom-grid">
+        <div class="glass-card">
+          <h2 class="section-title">Recent Emails</h2>
+          <div class="recent-list" id="recentEmails">
+            <div class="empty-state-mini">No emails yet</div>
+          </div>
+        </div>
+        <div class="glass-card">
+          <h2 class="section-title">Recent Matches</h2>
+          <div class="recent-list" id="recentMatches">
+            <div class="empty-state-mini">No matches yet</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Demo Controls -->
+      <div class="demo-controls">
+        <button class="btn btn-primary btn-lg" id="btnGenerateDemo">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          Generate Demo Data
+        </button>
+        <button class="btn btn-danger btn-sm" id="btnClearData">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+          Clear Data
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================== PAGE: VESSELS ===================== -->
+    <section class="page-section" id="page-vessels">
+      <div class="page-toolbar">
+        <div class="search-box">
+          <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" class="search-input" id="vesselSearch" placeholder="Search vessels by name, port, type...">
+        </div>
+      </div>
+      <div class="table-container glass-card">
+        <div class="table-responsive">
+          <table class="data-table" id="vesselsTable">
+            <thead>
+              <tr>
+                <th>Vessel Name</th>
+                <th>DWT</th>
+                <th>Open Port</th>
+                <th>Open Date</th>
+                <th>Type</th>
+                <th>Account</th>
+                <th>Received</th>
+              </tr>
+            </thead>
+            <tbody id="vesselsBody">
+            </tbody>
+          </table>
+        </div>
+        <div class="empty-state" id="vesselsEmpty">
+          <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" opacity="0.3"><path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1 .6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M19.38 20A11.6 11.6 0 0 0 21 14l-9-4-9 4c0 2.9.94 5.34 2.81 7.76"/><path d="M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6"/><path d="M12 1v4"/></svg>
+          <p>No vessels found.</p>
+          <p class="empty-hint">Generate demo data or configure email settings.</p>
+        </div>
+        <div class="table-pagination" id="vesselsPagination"></div>
+      </div>
+    </section>
+
+    <!-- ===================== PAGE: CARGO ===================== -->
+    <section class="page-section" id="page-cargo">
+      <div class="page-toolbar">
+        <div class="tab-switcher">
+          <button class="tab-btn active" data-tab="vc" id="tabVC">Voyage Charter</button>
+          <button class="tab-btn" data-tab="tc" id="tabTC">Time Charter</button>
+        </div>
+        <div class="search-box">
+          <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" class="search-input" id="cargoSearch" placeholder="Search cargo...">
+        </div>
+      </div>
+
+      <!-- VC Table -->
+      <div class="table-container glass-card" id="cargoVCSection">
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Cargo</th>
+                <th>Load Port</th>
+                <th>Discharge Port</th>
+                <th>Laycan</th>
+                <th>Quantity</th>
+                <th>Type</th>
+              </tr>
+            </thead>
+            <tbody id="cargoVCBody"></tbody>
+          </table>
+        </div>
+        <div class="empty-state" id="cargoVCEmpty">
+          <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" opacity="0.3"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+          <p>No voyage charter cargo found.</p>
+          <p class="empty-hint">Generate demo data or wait for incoming emails.</p>
+        </div>
+        <div class="table-pagination" id="cargoVCPagination"></div>
+      </div>
+
+      <!-- TC Table -->
+      <div class="table-container glass-card" id="cargoTCSection" style="display:none;">
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Cargo</th>
+                <th>Delivery Port</th>
+                <th>Redelivery Port</th>
+                <th>Duration</th>
+                <th>Laycan</th>
+                <th>Type</th>
+              </tr>
+            </thead>
+            <tbody id="cargoTCBody"></tbody>
+          </table>
+        </div>
+        <div class="empty-state" id="cargoTCEmpty">
+          <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" opacity="0.3"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <p>No time charter cargo found.</p>
+          <p class="empty-hint">Generate demo data or wait for incoming emails.</p>
+        </div>
+        <div class="table-pagination" id="cargoTCPagination"></div>
+      </div>
+    </section>
+
+    <!-- ===================== PAGE: MATCHES ===================== -->
+    <section class="page-section" id="page-matches">
+      <div class="matches-grid" id="matchesGrid">
+      </div>
+      <div class="empty-state" id="matchesEmpty">
+        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" opacity="0.3"><circle cx="12" cy="12" r="10"/><path d="m16 10-5.12 5.12-2.88-2.88"/></svg>
+        <p>No matches found yet.</p>
+        <p class="empty-hint">Matches are automatically generated when vessels and cargo are available.</p>
+      </div>
+      <div class="table-pagination" id="matchesPagination"></div>
+    </section>
+
+    <!-- ===================== PAGE: EMAILS ===================== -->
+    <section class="page-section" id="page-emails">
+      <div class="page-toolbar">
+        <div class="filter-group">
+          <select class="filter-select" id="emailCategoryFilter">
+            <option value="">All Categories</option>
+            <option value="TONNAGE">Tonnage</option>
+            <option value="CARGO_VC">Cargo VC</option>
+            <option value="CARGO_TC">Cargo TC</option>
+            <option value="UNKNOWN">Unknown</option>
+          </select>
+        </div>
+        <div class="search-box">
+          <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" class="search-input" id="emailSearch" placeholder="Search emails by sender, subject...">
+        </div>
+      </div>
+
+      <div class="email-list" id="emailList">
+      </div>
+      <div class="empty-state" id="emailsEmpty">
+        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" opacity="0.3"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        <p>No emails found.</p>
+        <p class="empty-hint">Configure IMAP settings or generate demo data.</p>
+      </div>
+      <div class="table-pagination" id="emailsPagination"></div>
+    </section>
+
+    <!-- ===================== PAGE: SETTINGS ===================== -->
+    <section class="page-section" id="page-settings">
+      <div class="settings-grid">
+        <div class="glass-card settings-card">
+          <h2 class="section-title">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            IMAP Configuration
+          </h2>
+          <form id="settingsForm" autocomplete="off">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="imapHost">IMAP Host</label>
+                <input type="text" id="imapHost" class="form-input" placeholder="imap.gmail.com">
+              </div>
+              <div class="form-group">
+                <label for="imapPort">Port</label>
+                <input type="number" id="imapPort" class="form-input" value="993" placeholder="993">
+              </div>
+              <div class="form-group">
+                <label for="imapUsername">Username</label>
+                <input type="text" id="imapUsername" class="form-input" placeholder="user@example.com">
+              </div>
+              <div class="form-group">
+                <label for="imapPassword">Password</label>
+                <input type="password" id="imapPassword" class="form-input" placeholder="••••••••">
+              </div>
+              <div class="form-group">
+                <label for="imapFolder">Folder</label>
+                <input type="text" id="imapFolder" class="form-input" value="INBOX" placeholder="INBOX">
+              </div>
+              <div class="form-group form-group-row">
+                <div class="form-check">
+                  <label class="toggle-label">
+                    <input type="checkbox" id="imapSSL" checked>
+                    <span class="toggle-switch"></span>
+                    <span>Use SSL</span>
+                  </label>
+                </div>
+                <div class="form-check">
+                  <label class="toggle-label">
+                    <input type="checkbox" id="imapActive">
+                    <span class="toggle-switch"></span>
+                    <span>Active</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                Save Settings
+              </button>
+              <button type="button" class="btn btn-secondary" id="btnFetchNow">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+                Fetch Now
+              </button>
+            </div>
+          </form>
+        </div>
+        <div class="glass-card settings-card">
+          <h2 class="section-title">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            Status
+          </h2>
+          <div class="status-info">
+            <div class="status-row">
+              <span class="status-label">Connection</span>
+              <span class="status-value" id="statusConnection">—</span>
+            </div>
+            <div class="status-row">
+              <span class="status-label">Last Fetch</span>
+              <span class="status-value" id="statusLastFetch">Never</span>
+            </div>
+            <div class="status-row">
+              <span class="status-label">Emails Fetched</span>
+              <span class="status-value" id="statusEmailCount">0</span>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Loading Overlay -->
+  <div class="loading-overlay" id="loadingOverlay">
+    <div class="loading-spinner">
+      <div class="spinner-ring"></div>
+      <span>Loading…</span>
+    </div>
+  </div>
+
+  <script src="{% static 'app.js' %}"></script>
+</body>
+</html>
